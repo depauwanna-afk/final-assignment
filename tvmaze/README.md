@@ -28,6 +28,7 @@ All data comes live from the public **TVmaze API** (`https://api.tvmaze.com`). I
 - Requests are made from the browser with `fetch` and `async`/`await`.
 - Using `embed` gets the show, seasons and cast in **one** request instead of three. That is faster and stays well within TVmaze's rate limit (about 20 requests per 10 seconds).
 - The search text is encoded with `encodeURIComponent`, so names with spaces, `'` or `&` work.
+- **What is sent to TVmaze:** only the show ID being opened and the text typed into the search box. Posters and cast photos are loaded directly from TVmaze's image server. Favourites are never sent anywhere.
 - **Data from the API is treated as untrusted:** it is always inserted with `textContent`; `innerHTML` is only used with an empty string to clear a section, never to insert API content. The HTML summary is converted to plain text with `DOMParser` without running it, and the official-website link is only shown if it starts with `http://` or `https://`.
 
 ![Search results](screenshots/search.png)
@@ -67,6 +68,8 @@ All data comes live from the public **TVmaze API** (`https://api.tvmaze.com`). I
    ```bash
    python -m http.server 8000
    ```
+   On Windows, `py -m http.server 8000` also works if the `python` command is not found.
+   
 3. Open **http://localhost:8000** in your browser. Stop the server with **Ctrl + C**.
 
 A local server is used instead of opening `index.html` directly, so the page behaves like a real website (for example with the `?id=` address and `localStorage`).
@@ -108,6 +111,6 @@ After adding the code to fetch my first series, the page stayed stuck on "Loadin
 ### Assistance
 
 - **AI tools:** I used Claude (Anthropic) as a tutor throughout this project. It explained each concept step by step (API endpoints, `fetch`, safe handling of API data, URL parameters, `localStorage`, error handling), provided example code for each step, which I added to my files and tested myself, and helped me understand problems when I got stuck. It also helped me draft parts of this README from a learning log of my own questions and problems, which I reviewed and edited.
-- **Data:** all show data comes from [TVmaze](https://www.tvmaze.com), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The page credits TVmaze in its footer. This project is not affiliated with TVmaze.
+- **Data:** all show data comes from [TVmaze](https://www.tvmaze.com), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The page credits TVmaze in its footer. This project is not affiliated with TVmaze. The posters and cast photos (in the app and in the screenshots) also come from the TVmaze API; TVmaze has stated that crediting it as the data source, with a link, is sufficient for these images.
 - No other tutorials or external code were used.
 
