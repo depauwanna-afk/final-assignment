@@ -104,7 +104,11 @@ function renderFavourites() {
     card.append(makeElement("strong", fav.name));
 
     card.addEventListener("click", function (event) {
-      event.preventDefault();
+    // Ctrl/Cmd/Shift + click: let the browser open the link normally (new tab/window)
+    if (event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    event.preventDefault();
       openShow(String(fav.id));
       detailsSection.scrollIntoView({ behavior: "smooth" });
     });
@@ -325,6 +329,10 @@ function makeShowCard(show) {
 
   // A normal click opens the show inside the page
   card.addEventListener("click", function (event) {
+    // Ctrl/Cmd/Shift + click: let the browser open the link normally (new tab/window)
+    if (event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
     event.preventDefault();
     openShow(String(show.id));
     detailsSection.scrollIntoView({ behavior: "smooth" });
