@@ -104,6 +104,7 @@ The keys are stored only in a local `.env` file, which is excluded by `.gitignor
 - `PGRST125 Invalid path specified in request URL`: `SUPABASE_URL` has extra text after `.supabase.co` (e.g. `/rest/v1/`).
 - `permission denied for table books` when **running the scraper**: `schema.sql` was not run completely (the grants are missing).
 - On Windows, *"running scripts is disabled"* when activating: run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+- The app shows no books or a connection error: free Supabase projects pause after inactivity. Open the project in the Supabase dashboard and click **Restore project**, then try again after a few minutes.
 
 ### Files
 
