@@ -71,6 +71,7 @@ All data comes live from the public **TVmaze API** (`https://api.tvmaze.com`). I
    On Windows, `py -m http.server 8000` also works if the `python` command is not found.
    
 3. Open **http://localhost:8000** in your browser. Stop the server with **Ctrl + C**.
+    (Use `localhost`. The `http://[::]:8000/` address that Python prints does not open in the browser.)
 
 A local server is used instead of opening `index.html` directly, so the page behaves like a real website (for example with the `?id=` address and `localStorage`).
 
