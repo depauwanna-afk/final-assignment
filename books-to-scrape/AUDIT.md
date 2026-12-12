@@ -48,3 +48,10 @@ I audited this project for publication twice using an AI coding assistant (GPT-6
 - The original `readonly-test.png`, showing my Windows account name in a file path, remains in an earlier commit (see above).
 - The publishable key is meant to be public and only allows reading the scraped book data, which is public anyway. The Supabase project should only ever contain this public data.
 - Both audits were static reviews by an AI assistant plus my own manual checks; no dedicated secret-scanning tool was used. As the audit prompt notes, finding no issues does not prove the project is completely safe.
+
+## Final check (run 3, 12 Dec 2026)
+
+- **No confirmed issues.** This run confirmed that `.env` was not present in the project, that the root `.gitignore` covers `.env`, the virtual environment and Streamlit secrets, that `venv` is not tracked, and that no credential-like strings were found in tracked files.
+- **Live permissions re-checked on 12 Dec 2026:** the grants query again showed `anon` → SELECT and `service_role` → INSERT, SELECT, UPDATE, with no DELETE.
+- **Repeated, decisions unchanged:** the earlier `readonly-test.png` in Git history (reviewed: no key values, only my Windows account name), no license. For the suggested dedicated secret scanner, I relied on my manual search of the full history for Supabase key patterns.
+- **README:** added a troubleshooting note that free Supabase projects pause after inactivity and how to restore them.

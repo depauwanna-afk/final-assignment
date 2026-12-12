@@ -44,3 +44,9 @@ I audited this project for publication twice using an AI coding assistant (GPT-6
 
 - The original screenshots (showing my first name and two real to-do titles) remain in earlier commits. I judged this low risk (no secrets, and my GitHub username already includes my first name), so I did not rewrite Git history. For future projects I will use demo data before the first commit.
 - Both audits were static reviews by an AI assistant plus my own manual checks; no dedicated secret-scanning tool was used. As the audit prompt notes, finding no issues does not prove the project is completely safe.
+
+## Final check (run 3, 12 Dec 2026)
+
+- **Host permission:** this run considered the missing permission for `picsum.photos` a confirmed issue, citing Chrome's guidance that extensions need host permissions for cross-origin requests. The request already worked because Picsum sends `Access-Control-Allow-Origin: *`, but to avoid depending on that header I added the narrow permission `"host_permissions": ["https://picsum.photos/*"]` to `manifest.json` (version 1.1), reloaded the extension and checked that the photo still loads.
+- **Accessibility:** added an accessible name to the to-do input (`aria-label="New to-do"`) and to each delete button, which previously only showed "✕".
+- **Repeated, decisions unchanged:** earlier screenshots in Git history, no license, repository scope.

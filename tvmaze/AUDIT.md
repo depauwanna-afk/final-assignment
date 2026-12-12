@@ -44,3 +44,9 @@ I audited this project for publication twice using an AI coding assistant (GPT-6
 
 - Both audits were static reviews by an AI assistant plus my own checks; no dedicated secret-scanning tool was used, and finding no issues does not prove the project is completely safe.
 - The Ctrl + click fix came after run 2, so it was verified by my own testing rather than another audit run. All three projects will get a final re-check before submission.
+
+## Final check (run 3, 12 Dec 2026)
+
+- **No confirmed issues.** Only the expected files are tracked, and no secrets or personal data were found. This run reviewed `script.js` after the Ctrl/Cmd/Shift + click fix and reported no problem with it.
+- **Repeated recommendations, decisions unchanged:** no license; image terms (verified in run 1: TVmaze states that crediting it as the data source is sufficient); my GitHub username in the clone URL (intentional).
+- **Note on independence:** during this run the assistant also read my previous audit report (`tvmaze-audit-2.md`) from my evidence folder, so it was not fully independent of earlier results.

@@ -92,6 +92,7 @@ function renderTodos() {
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "✕";
+    deleteButton.setAttribute("aria-label", `Delete "${todo.text}"`);
     deleteButton.addEventListener("click", function () {
       todos.splice(index, 1);       // remove 1 item at this position
       saveTodos();
